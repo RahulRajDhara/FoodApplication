@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './Admin.css';
+import Adminfoodlist from './Adminfoodlist.jsx'
 import { API_BASE_URL } from './Config.js';
 
 export default function Admin() {
@@ -55,9 +56,11 @@ export default function Admin() {
 
   const deleteCategory = async (id) => {
     if (!window.confirm('Are you sure you want to delete this category?')) return;
+    console.log("id for delete ",id)
     try {
-      const response = await fetch(`${API_BASE_URL}Food/DeleteFoodCategory/${id}`, {
-        method: 'DELETE',
+      const response = await fetch(`${API_BASE_URL}Food/DeleteFoodCategory?CatagoryID=${id}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
       });
       if (response.ok) {
         setCategories((prev) => prev.filter((c) => c.categoryId !== id));
@@ -289,6 +292,9 @@ export default function Admin() {
                 </form>
               </div>
             )}
+
+            {/*Admin food item Manager */}
+            <Adminfoodlist categories={categories} />
           </div>
         </div>
       </div>
