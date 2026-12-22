@@ -94,7 +94,7 @@ export default function Admin() {
         const formData = new FormData();
         formData.append('image', selectedImageFile);
 
-        const uploadResponse = await fetch(`${API_BASE_URL}Food/UploadFoodImage`, {
+        const uploadResponse = await fetch(`${API_BASE_URL}Food/UploadCatImage`, {
           method: 'POST',
           body: formData,
         });
