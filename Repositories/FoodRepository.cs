@@ -82,6 +82,7 @@ namespace Repositories
                             Description = Convert.ToString(dt.Rows[i]["Description"]),
                             Price = Convert.ToDecimal(dt.Rows[i]["Price"]),
                             ImageURL = Convert.ToString(dt.Rows[i]["ImagePath"]),
+                            IsAvailable = Convert.ToInt32(dt.Rows[i]["IsAvailable"]),
                         });
                     }
                     OR.Data = li;
@@ -132,6 +133,33 @@ namespace Repositories
 
             return OR;
         }
+        public OperationResponse DeleteFoodCategory(int CatagoryID = 0)
+        {
+            OperationResponse OR = new OperationResponse();
+            List<SqlParameter> lstparam = new List<SqlParameter>();
+            int Status = 0;
+            string Message = "";
+            DBHelper dh = new DBHelper();
+            lstparam.Add(new SqlParameter("@In_CatagoryID", SqlDbType.Int) { Direction = ParameterDirection.Input, Value = CatagoryID });
 
+            lstparam.Add(new SqlParameter("@Retvalue", SqlDbType.Int) { Direction = ParameterDirection.Output });
+            lstparam.Add(new SqlParameter("@GeneratedClientId", SqlDbType.VarChar, 200) { Direction = ParameterDirection.Output });
+            try
+            {
+                DataTable dt = dh.ExecuteDataTable("DeleteFoodCategory", lstparam, null, CommandType.StoredProcedure, out Status, out Message);
+
+                OR.Data = null;
+                OR.Status = Status;
+                OR.Message = Message;
+            }
+            catch (Exception ex)
+            {
+                OR.Data = null;
+                OR.Status = 0;
+                OR.Message = ex.Message;
+            }
+            return OR;
         }
+
+    }
 }
