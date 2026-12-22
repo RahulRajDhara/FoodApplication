@@ -1,0 +1,19 @@
+git remote add origin https://github.com/RahulRajDhara/Student-Result-App
+
+
+initial commit--
+git --version
+git init
+git add .
+git commit -m "Initial commit - Student Result App"
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/Student-Result-App.git
+git push -u origin main
+
+for changes commit--
+git status
+git add .
+git commit -m "Updated new changes-------"
+git push origin Frontend
+
+Copy-Item -Path "D:\Path\To\Your\WebApi\*" -Destination "backendapi\" -Recurse
