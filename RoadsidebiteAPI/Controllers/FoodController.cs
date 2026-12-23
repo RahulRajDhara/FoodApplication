@@ -96,7 +96,7 @@ namespace RoadsidebiteAPI.Controllers
                 {
                     Directory.CreateDirectory(uploadFolder);
                 }
-                var imageName = image.FileName.ToString() + extension;
+                var imageName = image.FileName.ToString();
                 var filePath = Path.Combine(uploadFolder, imageName);
                 _logger.LogInformation("Full File Path: {Path}",filePath);
                 // Save image
@@ -242,7 +242,7 @@ namespace RoadsidebiteAPI.Controllers
                 {
                     Directory.CreateDirectory(uploadFolder);
                 }
-                var imageName = image.FileName.ToString() + extension;
+                var imageName = image.FileName.ToString();
                 var filePath = Path.Combine(uploadFolder, imageName);
                 _logger.LogInformation("Full File Path: {Path}", filePath);
                 // Save image
@@ -291,7 +291,7 @@ namespace RoadsidebiteAPI.Controllers
 
                     await System.IO.File.WriteAllBytesAsync(filePath, compressedBytes);
                 }
-                var imagePath = "/images/Catagory/" + imageName;
+                var imagePath = "/images/Food Items/" + imageName;
                 OR.Status = 1;
                 OR.Message = "Files uploaded successfully.";
                 OR.Data = imagePath;
@@ -306,6 +306,30 @@ namespace RoadsidebiteAPI.Controllers
                 return OR;
             }
 
+        }
+        [HttpPost]
+        [Route("AddEditFoodItems")]
+        public OperationResponse AddEditFoodItems(Food Fcdata)
+        {
+            _logger.LogInformation("Started AddEditFoodItems at {Time}. Input Data:", DateTime.UtcNow);
+            OperationResponse OR = new OperationResponse();
+            FoodRepository ER = new FoodRepository();
+            try
+            {
+                _logger.LogInformation("Calling AddEditFoodItems method on FoodRepository at {Time}.", DateTime.UtcNow);
+                OR = ER.AddEditFoodItems(Fcdata);
+                _logger.LogInformation("after  AddEditFoodItems method on FoodRepository at {Time}. and status={Status} and maasage={Message}", DateTime.UtcNow, OR.Status, OR.Message);
+            }
+            catch (Exception ex)
+            {
+                OR.Status = 0;
+                OR.Message = ex.Message;
+                OR.Data = null;
+                _logger.LogError(ex, "Error AddEditFoodItems at {Time}. Exception: {Message}. StackTrace: {StackTrace}", DateTime.UtcNow, ex.Message, ex.StackTrace);
+
+            }
+            _logger.LogInformation("End AddEditFoodItems at {Time}.", DateTime.UtcNow);
+            return OR;
         }
     }
 }

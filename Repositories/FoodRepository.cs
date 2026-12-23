@@ -160,6 +160,39 @@ namespace Repositories
             }
             return OR;
         }
+        public OperationResponse AddEditFoodItems(Food Fcdata)
+        {
+            OperationResponse OR = new OperationResponse();
+            List<SqlParameter> lstparam = new List<SqlParameter>();
+            int Status = 0;
+            string Message = "";
+            DBHelper dh = new DBHelper();
+            lstparam.Add(new SqlParameter("@In_FoodID", SqlDbType.Int) { Direction = ParameterDirection.Input, Value = Fcdata.FoodID });
+            lstparam.Add(new SqlParameter("@In_FoodName", SqlDbType.VarChar) { Direction = ParameterDirection.Input, Value = string.IsNullOrWhiteSpace(Fcdata.FoodName) ? (object)DBNull.Value : Fcdata.FoodName });
+            lstparam.Add(new SqlParameter("@In_CategoryId", SqlDbType.VarChar) { Direction = ParameterDirection.Input, Value = Fcdata.CategoryID });
+            lstparam.Add(new SqlParameter("@In_Description", SqlDbType.VarChar) { Direction = ParameterDirection.Input, Value = Fcdata.Description });
+            lstparam.Add(new SqlParameter("@In_ImagePath", SqlDbType.VarChar) { Direction = ParameterDirection.Input, Value = string.IsNullOrWhiteSpace(Fcdata.ImageURL) ? (object)DBNull.Value : Fcdata.ImageURL });
+            lstparam.Add(new SqlParameter("@In_IsAvailable", SqlDbType.Int) { Direction = ParameterDirection.Input, Value = Fcdata.IsAvailable });
+            lstparam.Add(new SqlParameter("@In_Price", SqlDbType.Decimal) { Direction = ParameterDirection.Input, Value = Fcdata.Price });
 
+            lstparam.Add(new SqlParameter("@Retvalue", SqlDbType.Int) { Direction = ParameterDirection.Output });
+            lstparam.Add(new SqlParameter("@GeneratedClientId", SqlDbType.VarChar, 200) { Direction = ParameterDirection.Output });
+            try
+            {
+                DataTable dt = dh.ExecuteDataTable("AddEditFoodItems", lstparam, null, CommandType.StoredProcedure, out Status, out Message);
+
+                OR.Data = null;
+                OR.Status = Status;
+                OR.Message = Message;
+            }
+            catch (Exception ex)
+            {
+                OR.Data = null;
+                OR.Status = 0;
+                OR.Message = ex.Message;
+            }
+
+            return OR;
+        }
     }
 }
