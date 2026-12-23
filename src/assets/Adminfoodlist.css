@@ -1,0 +1,229 @@
+/* =========================================
+   ADMIN FOOD LIST — TWO COLUMN LAYOUT
+   ========================================= */
+
+.food-admin-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.9fr);
+  gap: 16px;
+  align-items: start;
+  grid-column: 1 / -1;
+  margin-top: 18px;
+}
+
+/* Table card & side form both start at top */
+.food-list-card,
+.food-side-form {
+  margin: 0;
+}
+
+/* ---------- Table thumbnail ---------- */
+.food-table-img {
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  display: block;
+}
+
+.food-img-placeholder {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* ---------- Pagination ---------- */
+.food-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #f1f5f9;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.food-pagination-info {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.food-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.food-page-btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #334155;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.food-page-btn:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.food-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.food-page-btn.active {
+  background: #e11d2e;
+  border-color: #e11d2e;
+  color: #fff;
+}
+
+/* ---------- Form fields ---------- */
+.food-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.food-form-grid .form-group-full {
+  grid-column: 1 / -1;
+}
+
+.food-form .form-group {
+  margin-bottom: 14px;
+}
+
+.food-form .form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: #334155;
+}
+
+.food-form .form-group input:not([type="file"]),
+.food-form .form-group select,
+.food-form .form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d6dde7;
+  border-radius: 7px;
+  background: #fff;
+  outline: none;
+  font-size: 13px;
+  font-family: inherit;
+  transition: 0.2s;
+  box-sizing: border-box;
+}
+
+.food-form .form-group input:focus,
+.food-form .form-group select:focus,
+.food-form .form-group textarea:focus {
+  border-color: #4788ed;
+  box-shadow: 0 0 0 3px #4788ed20;
+}
+
+.food-form .form-group textarea {
+  min-height: 85px;
+  line-height: 1.45;
+  resize: vertical;
+  display: block;
+}
+
+.food-form .form-group textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* File input */
+.food-form .form-group input[type="file"] {
+  width: 100%;
+  padding: 8px;
+  border: 1px dashed #ccc;
+  border-radius: 7px;
+  background: #f9f9f9;
+  font-size: 12px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.selected-file-name {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #64748b;
+  word-break: break-all;
+}
+
+.food-image-preview {
+  width: 55px;
+  height: 55px;
+  margin-top: 10px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+}
+
+/* Form actions */
+.food-form .form-actions {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.food-form .form-actions .btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 13px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.food-form .form-actions .btn-red {
+  background: #e11d2e;
+  color: #fff;
+  border: 1px solid #e11d2e;
+}
+
+.food-form .form-actions .btn-red:hover {
+  background: #b3121f;
+}
+
+.food-form .form-actions .btn-outline {
+  background: #fff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.food-form .form-actions .btn-outline:hover {
+  background: #f1f5f9;
+  color: #1e293b;
+  border-color: #94a3b8;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .food-admin-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .food-form .form-actions {
+    grid-template-columns: 1fr;
+  }
+}

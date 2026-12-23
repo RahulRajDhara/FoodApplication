@@ -17,6 +17,9 @@ export default function Admin() {
   ]);
   const [foodForm, setFoodForm] = useState({ id: null, name: '', category: '', price: '', image: '', status: 'Active' });
   const [showFoodForm, setShowFoodForm] = useState(false);
+// ---- Pagination state ----
+    const [currentPage, setCurrentPage] = useState(1);
+    const [itemsPerPage] = useState(10);
 
   // ---------- LOAD CATEGORIES ----------
   useEffect(() => {
