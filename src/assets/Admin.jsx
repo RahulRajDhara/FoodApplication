@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './Admin.css';
-import Adminfoodlist from './Adminfoodlist.jsx'
+import Adminfoodlist from './Adminfoodlist.jsx';
 import { API_BASE_URL } from './Config.js';
 
 export default function Admin() {
@@ -11,15 +11,18 @@ export default function Admin() {
   const [selectedImageFile, setSelectedImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
 
-  // ---------- FOOD STATE ----------
-  const [foods, setFoods] = useState([
-    { id: 1, name: 'Fresh chicken burger', category: 'Burger', price: 120, image: '', status: 'Active' },
-  ]);
-  const [foodForm, setFoodForm] = useState({ id: null, name: '', category: '', price: '', image: '', status: 'Active' });
-  const [showFoodForm, setShowFoodForm] = useState(false);
-// ---- Pagination state ----
-    const [currentPage, setCurrentPage] = useState(1);
-    const [itemsPerPage] = useState(10);
+  // ---------- SIMPLE CATEGORY PAGINATION ----------
+  const [catPage, setCatPage] = useState(1);
+  const perPage = 5;
+  const totalCatPages = Math.ceil(categories.length / perPage);
+  const pagedCategories = categories.slice((catPage - 1) * perPage, catPage * perPage);
+
+  // Auto-correct page when categories shrink (e.g. after delete)
+  useEffect(() => {
+    if (totalCatPages > 0 && catPage > totalCatPages) {
+      setCatPage(totalCatPages);
+    }
+  }, [totalCatPages, catPage]);
 
   // ---------- LOAD CATEGORIES ----------
   useEffect(() => {
@@ -59,7 +62,7 @@ export default function Admin() {
 
   const deleteCategory = async (id) => {
     if (!window.confirm('Are you sure you want to delete this category?')) return;
-    console.log("id for delete ",id)
+    console.log("id for delete ", id);
     try {
       const response = await fetch(`${API_BASE_URL}Food/DeleteFoodCategory?CatagoryID=${id}`, {
         method: 'POST',
@@ -102,7 +105,7 @@ export default function Admin() {
           body: formData,
         });
         const uploadResult = await uploadResponse.json();
-        console.log("uploadResponse",uploadResult)
+        console.log("uploadResponse", uploadResult);
         if (!uploadResponse.ok) {
           alert(uploadResult.message || 'Image upload failed');
           return;
@@ -115,7 +118,7 @@ export default function Admin() {
         categoryId: catForm.id || 0,
         categoryName: catForm.name,
         imagePath: imagePath,
-        description:"",
+        description: "",
         isActive: catForm.status === 'Active' ? 1 : 0,
       };
 
@@ -127,7 +130,7 @@ export default function Admin() {
       const result = await response.json();
 
       if (response.ok) {
-        console.log('Category saved successfully!',result.status);
+        console.log('Category saved successfully!', result.status);
         setShowCatForm(false);
         setSelectedImageFile(null);
         setImagePreview(null);
@@ -155,7 +158,7 @@ export default function Admin() {
       <div className="container">
         <div className="admin-top">
           <div>
-            <h2>⚙ Admin Dashboard</h2>
+            <h2>⚙ Admin Module</h2>
             <p>Manage food categories and menu items for your fast-food center.</p>
           </div>
           <span className="admin-badge">DEMO ADMIN PANEL</span>
@@ -192,16 +195,16 @@ export default function Admin() {
                     </tr>
                   </thead>
                   <tbody>
-                    {categories.length === 0 ? (
+                    {pagedCategories.length === 0 ? (
                       <tr>
                         <td colSpan="5" style={{ textAlign: 'center', padding: '20px' }}>
                           No categories found
                         </td>
                       </tr>
                     ) : (
-                      categories.map((cat, index) => (
+                      pagedCategories.map((cat, index) => (
                         <tr key={cat.categoryId}>
-                          <td>{index + 1}</td>
+                          <td>{(catPage - 1) * perPage + index + 1}</td>
                           <td>{cat.categoryName}</td>
                           <td>
                             {cat.imagePath ? (
@@ -209,7 +212,7 @@ export default function Admin() {
                             ) : (
                               <span>—</span>
                             )}
-                          </td> 
+                          </td>
                           <td>
                             <span className={`status ${cat.isActive === 1 || cat.isActive === true ? 'Active' : 'inactive'}`}>
                               {cat.isActive === 1 || cat.isActive === true ? 'Active' : 'Inactive'}
@@ -229,6 +232,66 @@ export default function Admin() {
                   </tbody>
                 </table>
               </div>
+
+              {/* SIMPLE CATEGORY PAGINATION */}
+              {categories.length > perPage && (
+                <div style={{ display: 'flex', justifyContent: 'center', gap: '6px', marginTop: '14px', flexWrap: 'wrap' }}>
+                  <button
+                    disabled={catPage === 1}
+                    onClick={() => setCatPage((p) => p - 1)}
+                    style={{
+                      padding: '0 12px',
+                      height: '36px',
+                      border: '1px solid #e2e8f0',
+                      borderRadius: '8px',
+                      background: '#fff',
+                      color: '#334155',
+                      fontWeight: 700,
+                      cursor: catPage === 1 ? 'not-allowed' : 'pointer',
+                      opacity: catPage === 1 ? 0.45 : 1,
+                    }}
+                  >
+                    ← Prev
+                  </button>
+
+                  {Array.from({ length: totalCatPages }, (_, i) => i + 1).map((p) => (
+                    <button
+                      key={p}
+                      onClick={() => setCatPage(p)}
+                      style={{
+                        minWidth: '36px',
+                        height: '36px',
+                        border: '1px solid #e2e8f0',
+                        borderRadius: '8px',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        background: p === catPage ? '#e11d2e' : '#fff',
+                        color: p === catPage ? '#fff' : '#334155',
+                      }}
+                    >
+                      {p}
+                    </button>
+                  ))}
+
+                  <button
+                    disabled={catPage === totalCatPages}
+                    onClick={() => setCatPage((p) => p + 1)}
+                    style={{
+                      padding: '0 12px',
+                      height: '36px',
+                      border: '1px solid #e2e8f0',
+                      borderRadius: '8px',
+                      background: '#fff',
+                      color: '#334155',
+                      fontWeight: 700,
+                      cursor: catPage === totalCatPages ? 'not-allowed' : 'pointer',
+                      opacity: catPage === totalCatPages ? 0.45 : 1,
+                    }}
+                  >
+                    Next →
+                  </button>
+                </div>
+              )}
             </div>
 
             {/* CATEGORY FORM */}
@@ -255,9 +318,13 @@ export default function Admin() {
                       style={{ padding: '8px', border: '1px dashed #ccc', background: '#f9f9f9' }}
                     />
 
-                     <span className="selected-file-name">
-                       {selectedImageFile? selectedImageFile.name: catForm.imagePath ? catForm.imagePath.split("/").pop()
-                        : "No file chosen"} </span>
+                    <span className="selected-file-name">
+                      {selectedImageFile
+                        ? selectedImageFile.name
+                        : catForm.imagePath
+                        ? catForm.imagePath.split("/").pop()
+                        : "No file chosen"}
+                    </span>
                     {imagePreview && (
                       <img
                         src={imagePreview}
@@ -296,7 +363,7 @@ export default function Admin() {
               </div>
             )}
 
-            {/*Admin food item Manager */}
+            {/* Admin food item Manager */}
             <Adminfoodlist categories={categories} />
           </div>
         </div>
