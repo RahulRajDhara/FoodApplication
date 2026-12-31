@@ -780,7 +780,7 @@ namespace DataManager
             return ExecuteDataSet(commandText, paramCollection, CommandType.Text);
         }*/
 		#endregion
-
+         
 		#region "ExecuteDataTable"
 		/// <summary>
 		/// Executes the Sql Command or Stored Procedure and return resultset in the form of DataTable.

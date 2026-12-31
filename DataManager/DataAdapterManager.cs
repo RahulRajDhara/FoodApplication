@@ -16,7 +16,7 @@ using Microsoft.Data.SqlClient;
 namespace DataManager
 {
     internal class DataAdapterManager
-    {
+    { 
         private CommandBuilder _commandBuilder = null;
         //private AssemblyProvider _assemblyProvider = null;
         private string _providerName = string.Empty;

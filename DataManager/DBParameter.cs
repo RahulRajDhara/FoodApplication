@@ -79,7 +79,7 @@ namespace DataManager
             _type = dbType;
             _paramDirection = paramDirection;
         }
-        #endregion
+        #endregion 
 
         #region "Public Properties"
         /// <summary>

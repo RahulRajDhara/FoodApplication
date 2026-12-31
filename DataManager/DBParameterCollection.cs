@@ -55,7 +55,7 @@ namespace DataManager
         internal List<DBParameter> Parameters
         {
             get
-            {
+            { 
                 return _parameterCollection;
             }
         }

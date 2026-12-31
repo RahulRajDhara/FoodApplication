@@ -32,7 +32,7 @@ namespace DataManager
             //_assemblyProvider = new AssemblyProvider(this._providerName);
         }
 
-        
+         
 
         #region Inrernal Methods
         internal SqlCommand GetCommand(string commandText, SqlConnection connection)

@@ -16,7 +16,7 @@ namespace DataManager
             _connectionString = GlobalSetting.ConnectionString;
         }
 
-        public static string ConnectionString
+        public static string ConnectionString 
         {
             get { return _connectionString; }
         }

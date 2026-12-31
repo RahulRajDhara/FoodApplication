@@ -40,7 +40,7 @@ namespace DataManager
         /*internal List<DbParameter> GetParameterCollection(MySqlParameterCollection parameterCollection)
         {
             List<DbParameter> dbParamCollection = new List<DbParameter>();
-            DbParameter dbParam = null;
+            DbParameter dbParam = null; 
             foreach(MySqlParameter param in parameterCollection.)
             {
                 dbParam = GetParameter(param);
